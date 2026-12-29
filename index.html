@@ -1279,7 +1279,7 @@ listen.onclick=()=>{
 if(!last)return;
 window.speechSynthesis.cancel();
 
-const u=new SpeechSynthesisUtterance(last);
+const u=new SpeechSynthesisUtterance(last.replace(/\bGLOBALLED\b/gi,"Global Led"));
 
 u.lang="pt-BR";
 
