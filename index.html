@@ -859,6 +859,39 @@ function abrirLoginSST() {
 
  </script>
 
-
+<script>
+(() => {
+if(document.getElementById("globalled-ia"))return;
+const host=document.createElement("div");
+host.id="globalled-ia";
+document.body.appendChild(host);
+const r=host.attachShadow({mode:"open"});
+r.innerHTML='<style>*{box-sizing:border-box}button,input{font:inherit}button{cursor:pointer}.launch{position:fixed;bottom:18px;right:18px;z-index:10001;background:#00e0ae;color:#0f2f2b;border:0;padding:14px 20px;border-radius:30px;font-weight:bold;box-shadow:0 4px 18px #0004}.panel{position:fixed;right:8px;bottom:80px;z-index:10002;width:min(390px,calc(100vw - 16px));height:min(560px,calc(100dvh - 100px));background:white;border-radius:18px;border:1px solid #cfeee8;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 32px #0004;font:15px/1.5 system-ui,sans-serif}[hidden]{display:none!important}header{display:flex;justify-content:space-between;align-items:center;background:#0f2f2b;color:white;padding:16px;font-weight:bold}.close{border:0;background:transparent;color:white;font-size:24px}.notice{font-size:12px;background:#e9f6f3;color:#315e55;padding:10px;margin:0}.messages{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;color:#173e35}.msg{background:#e9f6f3;border-radius:12px;padding:11px;align-self:flex-start;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#d2f7e9}form{display:flex;gap:6px;padding:10px;border-top:1px solid #cfeee8}input{flex:1;min-width:0;border:1px solid #b9d9d1;border-radius:10px;padding:10px}.send{background:#00d8a6;border:0;border-radius:10px;padding:10px;font-weight:bold}.send:disabled{opacity:.5}a{text-align:center;color:#076d5c;padding:10px;font-size:13px}@media(max-width:520px){.panel{bottom:8px;height:min(580px,calc(100dvh - 16px))}}</style><button class="launch">✦ GLOBALLED IA</button><section class="panel" hidden><header>GLOBALLED IA<button class="close" aria-label="Fechar">×</button></header><p class="notice">Assistente virtual SST. Não envie dados pessoais, exames ou informações confidenciais.</p><div class="messages" role="log" aria-live="polite"></div><form><input maxlength="500" placeholder="Digite sua pergunta" aria-label="Sua pergunta" required><button class="send">Enviar</button></form><a href="https://wa.me/551433224141" target="_blank" rel="noopener noreferrer">Falar com especialista</a></section>';
+const q=s=>r.querySelector(s);
+const launch=q(".launch"),panel=q(".panel"),input=q("input"),send=q(".send"),messages=q(".messages");
+function add(text,user=false){
+const d=document.createElement("div");d.className=user?"msg user":"msg";d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;
+}
+add("Olá! Sou a GLOBALLED IA. Como posso ajudar sua empresa com SST?");
+launch.onclick=()=>{panel.hidden=false;launch.hidden=true;};
+q(".close").onclick=()=>{panel.hidden=true;launch.hidden=false;};
+let busy=false;
+q("form").onsubmit=async e=>{
+e.preventDefault();
+const mensagem=input.value.trim();
+if(!mensagem||busy)return;
+busy=true;send.disabled=true;input.value="";add(mensagem,true);
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),25000);
+try{
+const res=await fetch("https://mswrdlfabotsylxzmesq.supabase.co/functions/v1/globalled-ia",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_PUn1sBxCczIxkeki-dJ5xQ_mJEf_pet"},body:JSON.stringify({mensagem}),signal:controller.signal});
+if(res.status===429){add("Limite de atendimento atingido. Fale conosco pelo WhatsApp.");}
+else if(!res.ok){add("Atendimento virtual indisponível. Utilize nosso WhatsApp.");}
+else{const data=await res.json();add(data.resposta||"Fale com nosso especialista.");}
+}catch{add("Não foi possível conectar. Utilize nosso WhatsApp.");}
+finally{clearTimeout(timer);busy=false;send.disabled=false;}
+};
+})();
+</script>
 </body>
 </html>
