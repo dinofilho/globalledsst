@@ -893,5 +893,502 @@ finally{clearTimeout(timer);busy=false;send.disabled=false;}
 };
 })();
 </script>
+
+<script>
+(() => {
+  if(document.getElementById("globalled-ia-v2"))return;
+  const host=document.createElement("div");
+  host.id="globalled-ia-v2";
+  const r=host.attachShadow({mode:"open"});
+
+  const endpoint="https://mswrdlfabotsylxzmesq.supabase.co/functions/v1/globalled-ia";
+  const apikey="sb_publishable_PUn1sBxCczIxkeki-dJ5xQ_mJEf_pet";
+  const whatsapp="https://wa.me/551433224141";
+  const sessao=crypto.randomUUID();
+
+  r.innerHTML=`
+<style>
+*{box-sizing:border-box}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+
+.launch{
+position:fixed;bottom:18px;right:18px;
+z-index:10001;background:#00e0ae;
+color:#0f2f2b;border:0;
+padding:14px 20px;border-radius:30px;
+font-weight:800;box-shadow:0 4px 18px #0004
+}
+
+.panel{
+position:fixed;right:8px;bottom:80px;
+z-index:10002;
+width:min(400px,calc(100vw - 16px));
+height:min(680px,calc(100dvh - 100px));
+background:white;border-radius:18px;
+border:1px solid #cfeee8;overflow:hidden;
+display:flex;flex-direction:column;
+box-shadow:0 8px 32px #0004;
+font:15px/1.45 system-ui,sans-serif;
+color:#173e35
+}
+
+header{
+display:flex;justify-content:space-between;
+align-items:center;background:#0f2f2b;
+color:white;padding:12px 16px;font-weight:bold
+}
+
+.close{
+border:0;background:transparent;
+color:white;font-size:25px
+}
+
+.notice{
+font-size:12px;background:#e9f6f3;
+color:#315e55;padding:9px 12px;margin:0
+}
+
+.messages{
+flex:1;min-height:0;overflow:auto;
+display:flex;flex-direction:column;
+gap:10px;padding:12px
+}
+
+.msg{
+background:#e9f6f3;border-radius:12px;
+padding:11px;align-self:flex-start;
+max-width:93%;white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+
+.user{
+align-self:flex-end;background:#d2f7e9
+}
+
+.status{
+font-size:12px;padding:0 12px;
+min-height:17px;color:#315e55;margin:0
+}
+
+.tools{
+display:flex;gap:5px;padding:5px 10px;
+flex-wrap:wrap
+}
+
+.tools button{
+background:white;border:1px solid #b9d9d1;
+border-radius:8px;color:#076d5c;
+padding:5px 8px;font-size:12px
+}
+
+form.chat{
+display:flex;gap:6px;padding:8px 10px;
+border-top:1px solid #cfeee8
+}
+
+input{
+flex:1;min-width:0;
+border:1px solid #b9d9d1;
+border-radius:10px;padding:10px;font-size:16px
+}
+
+.send,.quoteButton{
+background:#00d8a6;border:0;
+border-radius:10px;padding:10px;
+font-weight:bold;color:#0f2f2b
+}
+
+.contact{
+display:flex;gap:5px;align-items:center;
+justify-content:center;padding:5px 10px 10px;
+flex-wrap:wrap
+}
+
+a{
+color:#076d5c;font-size:13px;
+font-weight:600;text-align:center
+}
+
+.quote{
+padding:12px;background:#f3faf8;
+border-top:1px solid #cfeee8
+}
+
+.quote select{
+width:100%;border:1px solid #b9d9d1;
+border-radius:8px;padding:8px;
+background:white;color:#173e35
+}
+
+.quote label{
+display:flex;align-items:flex-start;
+gap:7px;font-size:12px;margin:8px 0
+}
+
+.quote input{
+flex:none;width:auto;margin:3px 0 0
+}
+
+.quote a{
+display:block;text-decoration:none;
+padding:9px;margin-top:6px;
+background:#00d8a6;border-radius:9px;
+color:#0f2f2b
+}
+
+@media(max-width:520px){
+.panel{
+bottom:8px;
+height:min(680px,calc(100dvh - 16px))
+}
+}
+</style>
+
+<button class="launch" type="button">
+✦ GLOBALLED IA
+</button>
+
+<section class="panel" aria-label="Assistente GLOBALLED IA" hidden>
+
+<header>
+GLOBALLED IA
+<button type="button" class="close" aria-label="Fechar">×</button>
+</header>
+
+<p class="notice">
+Assistente virtual SST. As últimas mensagens desta conversa são enviadas à IA para contextualizar a resposta. Não envie dados pessoais, exames ou informações confidenciais.
+</p>
+
+<div class="messages" role="log" aria-live="polite"></div>
+<p class="status" role="status"></p>
+
+<div class="tools">
+<button type="button" class="voice" hidden>🎙 Falar</button>
+<button type="button" class="listen" hidden>🔊 Ouvir resposta</button>
+<button type="button" class="reset">Nova conversa</button>
+</div>
+
+<form class="chat">
+<input maxlength="500" placeholder="Digite sua pergunta" aria-label="Sua pergunta" required>
+<button class="send">Enviar</button>
+</form>
+
+<div class="contact">
+<button class="quoteButton" type="button">Solicitar orçamento</button>
+<a class="human" href="https://wa.me/551433224141" target="_blank" rel="noopener noreferrer">Falar com especialista</a>
+</div>
+
+<section class="quote" hidden>
+<select aria-label="Serviço desejado">
+<option value="">Qual serviço deseja?</option>
+<option>PGR / PCMSO / LTCAT / PPP</option>
+<option>eSocial SST</option>
+<option>Exames ocupacionais</option>
+<option>Treinamentos / NRs</option>
+<option>Postos de combustíveis</option>
+<option>Outros serviços SST</option>
+</select>
+
+<label>
+<input type="checkbox">
+Autorizo registrar o interesse neste serviço, sem nome ou telefone, para acompanhamento comercial.
+</label>
+
+<a class="goWa" href="https://wa.me/551433224141" target="_blank" rel="noopener noreferrer">
+Continuar no WhatsApp
+</a>
+
+</section>
+</section>`;
+
+const q=s=>r.querySelector(s);
+
+const launch=q(".launch"),
+panel=q(".panel"),
+input=q(".chat input"),
+send=q(".send"),
+messages=q(".messages"),
+status=q(".status");
+
+const voice=q(".voice"),
+listen=q(".listen"),
+quote=q(".quote"),
+service=q(".quote select"),
+consent=q(".quote input"),
+go=q(".goWa");
+
+let historico=[],
+busy=false,
+last="",
+recognition=null,
+recording=false;
+
+const pessoal=s=>/[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|(?:\+55\s*)?\(?\d{2}\)?[ -]?\d{4,5}[- ]?\d{4}\b/i.test(s);
+
+function add(text,user=false){
+const d=document.createElement("div");
+d.className=user?"msg user":"msg";
+d.textContent=text;
+messages.appendChild(d);
+messages.scrollTop=messages.scrollHeight;
+}
+
+function welcome(){
+add("Olá! Sou a GLOBALLED IA. Posso ajudar sua empresa com SST, documentos, treinamentos, exames e orçamentos. Qual é sua necessidade?");
+}
+
+function stopVoice(){
+if(recognition){
+try{recognition.abort()}catch{}
+}
+recording=false;
+voice.textContent="🎙 Falar";
+if("speechSynthesis" in window)
+window.speechSynthesis.cancel();
+}
+
+welcome();
+
+launch.onclick=()=>{
+panel.hidden=false;
+launch.hidden=true;
+};
+
+q(".close").onclick=()=>{
+stopVoice();
+panel.hidden=true;
+launch.hidden=false;
+};
+
+q(".reset").onclick=()=>{
+if(busy)return;
+stopVoice();
+historico=[];
+last="";
+messages.replaceChildren();
+input.value="";
+status.textContent="";
+quote.hidden=true;
+consent.checked=false;
+service.value="";
+updateLink();
+welcome();
+};
+
+q(".quoteButton").onclick=()=>{
+quote.hidden=!quote.hidden;
+};
+
+function updateLink(){
+go.href=whatsapp+"?text="+encodeURIComponent(
+"Olá! Vim pela GLOBALLED IA e gostaria de solicitar atendimento"+
+(service.value?" sobre "+service.value:"")+"."
+);
+}
+
+service.onchange=updateLink;
+updateLink();
+
+go.onclick=()=>{
+if(!service.value||!consent.checked)return;
+
+fetch(endpoint,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+apikey
+},
+body:JSON.stringify({
+acao:"interesse",
+servico:service.value,
+sessao
+}),
+keepalive:true
+}).catch(()=>{});
+};
+
+const SpeechRecognition=
+window.SpeechRecognition||
+window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+
+voice.hidden=false;
+
+voice.onclick=()=>{
+
+if(busy)return;
+
+if(recording){
+stopVoice();
+status.textContent="";
+return;
+}
+
+if(!confirm("Seu navegador pode enviar o áudio ao serviço de reconhecimento de voz. Não fale dados pessoais. Deseja usar o microfone?"))return;
+
+try{
+
+recognition=new SpeechRecognition();
+
+recognition.lang="pt-BR";
+recognition.interimResults=false;
+recognition.continuous=false;
+
+recognition.onstart=()=>{
+recording=true;
+voice.textContent="Parar";
+status.textContent="Ouvindo…";
+};
+
+recognition.onresult=e=>{
+input.value=Array.from(e.results)
+.map(x=>x[0].transcript)
+.join(" ").slice(0,500);
+status.textContent="Confira o texto antes de enviar.";
+};
+
+recognition.onerror=()=>{
+status.textContent="Microfone indisponível. Você pode digitar.";
+};
+
+recognition.onend=()=>{
+recording=false;
+voice.textContent="🎙 Falar";
+if(status.textContent==="Ouvindo…")
+status.textContent="";
+};
+
+recognition.start();
+
+}catch{
+status.textContent="Microfone indisponível. Você pode digitar.";
+}
+};
+}
+
+if("speechSynthesis" in window &&
+"SpeechSynthesisUtterance" in window){
+
+listen.hidden=false;
+
+listen.onclick=()=>{
+if(!last)return;
+window.speechSynthesis.cancel();
+
+const u=new SpeechSynthesisUtterance(last);
+
+u.lang="pt-BR";
+
+window.speechSynthesis.speak(u);
+};
+}
+
+q(".chat").onsubmit=async e=>{
+
+e.preventDefault();
+
+const mensagem=input.value.trim();
+
+if(!mensagem||busy)return;
+
+if(pessoal(mensagem)){
+status.textContent="Retire telefones, e-mails ou documentos antes de enviar.";
+return;
+}
+
+stopVoice();
+
+busy=true;
+send.disabled=true;
+q(".reset").disabled=true;
+
+input.value="";
+add(mensagem,true);
+
+status.textContent="Preparando resposta…";
+
+const controller=new AbortController();
+
+const timer=setTimeout(
+()=>controller.abort(),35000
+);
+
+try{
+
+const res=await fetch(endpoint,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+apikey
+},
+body:JSON.stringify({
+acao:"mensagem",
+mensagem,
+historico:historico.slice(-4)
+}),
+signal:controller.signal
+});
+
+if(res.status===429){
+
+add("Limite temporário de atendimento atingido. Fale com nosso especialista pelo WhatsApp.");
+
+}else if(!res.ok){
+
+add("Atendimento virtual indisponível. Utilize nosso WhatsApp.");
+
+}else{
+
+const data=await res.json();
+
+const answer=typeof data.resposta==="string"
+?data.resposta.replace(/\*\*/g,"")
+:"Fale com nosso especialista.";
+
+add(answer);
+
+last=answer;
+
+if(!data.semMemoria){
+
+historico.push(
+{role:"user",content:mensagem},
+{role:"assistant",content:answer.slice(0,650)}
+);
+
+historico=historico.slice(-4);
+}
+}
+
+}catch{
+
+add("Não foi possível conectar. Utilize nosso WhatsApp.");
+
+}finally{
+
+clearTimeout(timer);
+busy=false;
+send.disabled=false;
+q(".reset").disabled=false;
+status.textContent="";
+
+}
+};
+
+const antigo=document.getElementById("globalled-ia");
+
+if(antigo){
+antigo.replaceWith(host);
+}else{
+document.body.appendChild(host);
+}
+
+})();
+</script>
+
 </body>
 </html>
